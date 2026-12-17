@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c2185b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Presenze">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Gestione Presenze · Spazio Enel Partner</title>
+<style>
+:root{--magenta:#c2185b;--ink:#202027;--muted:#70717a;--bg:#f4f4f7;--line:#e6e6eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--magenta)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,select{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 13px;background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}.tab.active{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 14px #16162208}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.big{font-size:28px;font-weight:800;margin:8px 0}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.pill{display:inline-block;background:#fbe8f0;color:#9e1249;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){header{padding:14px}main{margin:16px auto}table{font-size:12px}}
+</style><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:14px"><img src="logo-telephone-line.png" alt="Telephone Line enel Partner" style="width:min(230px,58vw);height:auto;object-fit:contain"><div><div class="brand">GESTIONE <span>PRESENZE</span></div><div class="sub">Spazio Enel Partner · prototipo dimostrativo</div></div></div><span class="pill">Area aziendale</span></header>
+<main>
+<div class="tabs"><button class="tab active" data-tab="timbratura">Timbratura</button><button class="tab" data-tab="registro">Registro</button><button class="tab" data-tab="impostazioni">Impostazioni</button></div>
+<section id="timbratura">
+<div class="card" style="margin-bottom:14px"><h1>Registra la presenza</h1><div class="muted">La posizione viene richiesta solo al momento della timbratura.</div>
+<div class="grid" style="margin-top:14px">
+<div><label>Dipendente</label><select id="employee"><option>Alessandro</option><option>Nicola</option><option>Rossana</option></select></div>
+<div><label>Sede</label><select id="store"><option value="Altamura">Altamura · Via Vittorio Veneto 95</option><option value="Santeramo">Santeramo · Via Roma 84</option></select></div>
+<div><label>Operazione</label><select id="event"><option value="Entrata">Entrata</option><option value="Inizio pausa">Inizio pausa</option><option value="Fine pausa">Fine pausa</option><option value="Uscita">Uscita</option></select></div>
+</div>
+<div class="actions" style="margin-top:16px"><button class="primary" id="clock">Verifica GPS e timbra</button><button id="demo">Modalità demo (senza GPS)</button></div>
+<div id="status" class="note" aria-live="polite">Per la verifica reale occorrono coordinate precise delle sedi e un'app pubblicata su HTTPS.</div>
+</div>
+<div class="grid"><div class="card"><div class="muted">Oggi · timbrature registrate</div><div class="big" id="count">0</div></div><div class="card"><div class="muted">Ultimo evento</div><div class="big" id="last" style="font-size:19px">—</div></div><div class="card"><div class="muted">Sedi configurate</div><div class="big">2</div></div></div>
+</section>
+<section id="registro" class="hidden"><div class="card"><div class="row"><div><h2>Registro timbrature</h2><div class="muted">Dati dimostrativi salvati solo in questo browser.</div></div><button id="export">Esporta CSV</button></div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Data e ora</th><th>Dipendente</th><th>Sede</th><th>Evento</th><th>GPS</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+<section id="impostazioni" class="hidden"><div class="grid">
+<div class="card"><h2>Amministratore</h2><b>maurog2584@gmail.com</b><p class="note">Account previsto: amministratore unico. Non è ancora attivo un sistema di autenticazione.</p></div>
+<div class="card"><h2>Dipendenti</h2><p>Alessandro · alexnotte84@hotmail.it<br>Altamura e Santeramo</p><p>Nicola · nicola.perniola@libero.it<br>Altamura e Santeramo</p><p>Rossana · rossanaloiu@gmail.com<br>Solo Altamura</p></div>
+<div class="card"><h2>Raggio GPS</h2><div class="big">50 metri</div><p class="note">Da attivare con coordinate verificate delle due sedi. Il GPS non è una prova infallibile della presenza fisica.</p></div>
+<div class="card"><h2>Prossimo passaggio</h2><p>Collegare autenticazione, database condiviso, coordinate delle sedi e pubblicazione HTTPS. Questo prototipo non invia inviti e non costituisce un sistema presenze ufficiale.</p></div>
+</div></section>
+<p class="note">ATTENZIONE: prototipo di interfaccia. Le timbrature di prova restano nel browser/dispositivo utilizzato; non sono sincronizzate, certificate o visibili all'amministratore da altri dispositivi.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let logs=JSON.parse(localStorage.getItem('gp_demo_logs')||'[]');
+function render(){ $('count').textContent=logs.filter(x=>x.when.slice(0,10)===new Date().toLocaleDateString('sv-SE')).length;
+$('last').textContent=logs.length?logs[logs.length-1].event+' · '+logs[logs.length-1].employee:'—';
+$('rows').innerHTML=logs.slice().reverse().map(x=>`<tr><td>${x.when}</td><td>${x.employee}</td><td>${x.store}</td><td>${x.event}</td><td>${x.gps}</td></tr>`).join('');}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['timbratura','registro','impostazioni'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+function record(gps){const x={when:new Date().toLocaleString('it-IT'),employee:$('employee').value,store:$('store').value,event:$('event').value,gps};logs.push(x);localStorage.setItem('gp_demo_logs',JSON.stringify(logs));render();$('status').textContent='Evento dimostrativo registrato in questo browser: '+x.when+'.';}
+$('demo').onclick=()=>record('Demo · non verificato');
+$('clock').onclick=()=>{if(!navigator.geolocation){$('status').textContent='Geolocalizzazione non disponibile su questo dispositivo.';return;}
+$('status').textContent='Richiesta posizione in corso…';navigator.geolocation.getCurrentPosition(p=>{$('status').textContent='Posizione acquisita. Per confrontarla con il raggio di 50 m servono le coordinate esatte della sede; nessuna timbratura GPS reale è stata registrata.';},e=>$('status').textContent='Impossibile acquisire la posizione: '+e.message,{enableHighAccuracy:true,timeout:12000});};
+$('export').onclick=()=>{const csv=['Data e ora,Dipendente,Sede,Evento,GPS',...logs.map(x=>[x.when,x.employee,x.store,x.event,x.gps].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='registro-presenze-demo.csv';a.click();URL.revokeObjectURL(a.href);};
+render();
+</script></body></html>
